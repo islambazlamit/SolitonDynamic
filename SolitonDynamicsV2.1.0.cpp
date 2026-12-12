@@ -30,10 +30,13 @@
 
 int main(){
     
-    int L = 400, n = 1000 /* # Segments in x */, np = 4, /* Skip in x grid */ npic = 200;
+    // n is a compile time constant so the arrays below are standard C++ (works with MSVC too).
+    constexpr int n = 1000 /* # Segments in x */;
+    int L = 400, np = 4, /* Skip in x grid */ npic = 200;
     int nn = 4, beta = 1 /* Sol Dir Right*/, tend = 100, numsoli,  nsteps;
-    long double a0[n], b0[n], a1[n], b1[n],a2[n], b2[n], a3[n], b3[n], a4[n], b4[n], f[n], g[n], v[n];
-    long double fp[n-8], gp[n-8];
+    // Loops index 0..n, so each array holds n + 1 values.
+    long double a0[n+1], b0[n+1], a1[n+1], b1[n+1],a2[n+1], b2[n+1], a3[n+1], b3[n+1], a4[n+1], b4[n+1], f[n+1], g[n+1], v[n+1];
+    long double fp[n+1], gp[n+1];
     long double dx, g1, g2, g3, g30, x, x0, dt, norm, ke,ie;
     long double pe, Gamma, u0, V00, v0, /*v02(0),*/ t, u02, tot;
     long double A1, lambda1, lambda2;

@@ -1,11 +1,44 @@
 # SolitonDynamic
 
+[![Build](https://github.com/islambazlamit/SolitonDynamic/actions/workflows/release.yml/badge.svg)](https://github.com/islambazlamit/SolitonDynamic/actions/workflows/release.yml)
+[![Latest release](https://img.shields.io/github/v/release/islambazlamit/SolitonDynamic?label=download)](https://github.com/islambazlamit/SolitonDynamic/releases/latest)
 [![C++ Standard](https://img.shields.io/badge/C%2B%2B-20-blue.svg)](https://en.cppreference.com/w/cpp/20)
-[![IDE](https://img.shields.io/badge/IDE-Xcode-informational)](https://developer.apple.com/xcode/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 `SolitonDynamic` is a high-precision C++ simulation framework designed to study soliton dynamics by solving the **1D Nonlinear Schrödinger Equation (NLSE) with dual nonlinearity and an external potential** using the advanced **Iterative Power Series (IPS)** method.
 
 This project is a modern, ultra-high-precision evolution of the original FORTRAN implementation developed by **Prof. Usama Al Khawaja**. While the original FORTRAN version provided standard 16-digit (double) precision, this C++ version extends the computational limits significantly—offering **arbitrary high precision up to 50 to 100 digits of accuracy**.
+
+![Soliton density over time and conserved norm](docs/soliton.png)
+
+*Output of the release build: a single soliton travelling through the grid (left) while the norm stays almost constant (right).*
+
+---
+
+## ⬇️ Download and run
+
+Ready to run programs for **macOS** (Apple Silicon and Intel), **Windows** and **Linux** are on the [Releases page](https://github.com/islambazlamit/SolitonDynamic/releases/latest). No compiler needed.
+
+1. Download the zip for your system and unzip it.
+2. Run the program from a terminal, inside the folder where you want the results:
+   * macOS or Linux: `./SolitonDynamic`
+   * Windows: `SolitonDynamic.exe`
+3. It writes its results next to where you ran it:
+
+| File | Contents |
+|---|---|
+| `density.dat` | x, t, \|ψ\| on the grid, for plotting |
+| `animation.dat` | x, \|ψ\| snapshots, for animations |
+| `norm.dat`, `ke.dat`, `pe.dat`, `ie.dat`, `total.dat` | Norm and energies over time |
+| `vout.dat` | The external potential V(x) |
+
+On macOS, the first run may be blocked because the program is not signed by Apple. Allow it with:
+
+```bash
+xattr -d com.apple.quarantine SolitonDynamic
+```
+
+> The release builds use `long double`. On Windows and Apple Silicon Macs that is the same as `double` (about 16 digits). For the high precision mode, build from source with the Boost multiprecision lines enabled.
 
 ---
 
@@ -38,10 +71,15 @@ Where:
 
 ---
 
-## 🛠️ Environment & Prerequisites
+## 🛠️ Build from source
 
-*   **IDE:** Apple Xcode
-*   **Compiler:** C++20 compliant compiler (e.g., Clang/LLVM via Xcode)
+Any C++20 compiler works; Xcode, Clang, GCC or MSVC.
+
+```bash
+clang++ -std=c++20 -O2 SolitonDynamicsV2.1.0.cpp -o SolitonDynamic
+```
+
+Every push is built on macOS, Linux and Windows by GitHub Actions. Pushing a tag such as `v2.1.0` publishes new downloads on the Releases page.
 
 ---
 
